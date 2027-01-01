@@ -194,7 +194,7 @@ export function LockScreen({ settings, isOnline, onUnlock, lockReason }: LockScr
       >
         <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-full border border-slate-200 bg-white p-1 shadow-xs dark:border-slate-700">
           <img
-            src="./assets/aistudio/Untitled-1_493c81d9.jpg"
+            src="./icons/logo-192.png"
             alt={settings.businessName}
             referrerPolicy="no-referrer"
             className="h-full w-full rounded-full object-cover"

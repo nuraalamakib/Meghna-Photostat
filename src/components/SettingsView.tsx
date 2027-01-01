@@ -498,15 +498,25 @@ export function SettingsView({
         </div>
 
         <div className="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-xs dark:border-slate-800 dark:bg-slate-900">
-          <div className="flex items-center gap-2">
-            <Smartphone className="h-4 w-4 text-brand-600 dark:text-brand-400" />
-            <h3 className="text-sm font-bold text-slate-900 dark:text-white">মোবাইল অ্যাপ (PWA)</h3>
+          <div className="flex items-center gap-3">
+            <img
+              src="./icons/logo-192.png"
+              alt={settings.businessName}
+              referrerPolicy="no-referrer"
+              className="h-10 w-10 shrink-0 rounded-xl border border-slate-200 bg-white object-cover p-0.5 dark:border-slate-700"
+            />
+            <div className="min-w-0">
+              <div className="flex items-center gap-1.5">
+                <Smartphone className="h-3.5 w-3.5 text-brand-600 dark:text-brand-400" />
+                <h3 className="text-sm font-bold text-slate-900 dark:text-white">মোবাইল অ্যাপ (PWA)</h3>
+              </div>
+              <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+                {pwaInstalled
+                  ? 'অ্যাপটি ইতিমধ্যে আপনার ডিভাইসে ইনস্টল করা আছে।'
+                  : 'হোম স্ক্রিনে ইনস্টল করলে অফলাইনেও দ্রুত ব্যবহার করতে পারবেন।'}
+              </p>
+            </div>
           </div>
-          <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-            {pwaInstalled
-              ? 'অ্যাপটি ইতিমধ্যে আপনার ডিভাইসে ইনস্টল করা আছে।'
-              : 'হোম স্ক্রিনে ইনস্টল করলে অফলাইনেও দ্রুত ব্যবহার করতে পারবেন।'}
-          </p>
           {!pwaInstalled && (
             <div className="mt-3 flex flex-wrap gap-2">
               {pwaInstallable ? (

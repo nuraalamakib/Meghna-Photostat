@@ -592,8 +592,8 @@ export default function App() {
 
   const navItems: Array<{ key: ViewKey; label: string; shortLabel: string; icon: React.ReactNode }> = [
     { key: 'dashboard', label: 'ড্যাশবোর্ড', shortLabel: 'হোম', icon: <Home className="h-[18px] w-[18px]" /> },
-    { key: 'sales', label: 'দৈনিক বিক্রয়', shortLabel: 'বিক্রয়', icon: <ArrowUpRight className="h-[18px] w-[18px]" /> },
-    { key: 'expense', label: 'দৈনিক খরচ', shortLabel: 'খরচ', icon: <ArrowDownRight className="h-[18px] w-[18px]" /> },
+    { key: 'sales', label: 'বিক্রয়', shortLabel: 'বিক্রয়', icon: <ArrowUpRight className="h-[18px] w-[18px]" /> },
+    { key: 'expense', label: 'খরচ', shortLabel: 'খরচ', icon: <ArrowDownRight className="h-[18px] w-[18px]" /> },
     { key: 'purchase', label: 'মাল ক্রয়', shortLabel: 'ক্রয়', icon: <ShoppingBag className="h-[18px] w-[18px]" /> },
     { key: 'fixed', label: 'স্থায়ী খরচ', shortLabel: 'স্থায়ী', icon: <Wallet className="h-[18px] w-[18px]" /> },
     { key: 'dues', label: 'বাকি খাতা', shortLabel: 'বাকি', icon: <Users className="h-[18px] w-[18px]" /> },
@@ -639,7 +639,7 @@ export default function App() {
         <div className="flex items-center gap-3 px-2 pb-6">
           <div className="h-11 w-11 shrink-0 overflow-hidden rounded-full bg-white p-0.5 shadow-lg">
             <img
-              src="./assets/aistudio/Untitled-1_493c81d9.jpg"
+              src="./icons/logo-192.png"
               alt={settings.businessName}
               referrerPolicy="no-referrer"
               className="h-full w-full rounded-full object-cover"
@@ -725,7 +725,7 @@ export default function App() {
             <div className="flex min-w-0 items-center gap-2.5 lg:hidden">
               <div className="h-9 w-9 shrink-0 overflow-hidden rounded-full bg-white p-0.5 shadow-sm ring-1 ring-brand-100">
                 <img
-                  src="./assets/aistudio/Untitled-1_493c81d9.jpg"
+                  src="./icons/logo-192.png"
                   alt={settings.businessName}
                   referrerPolicy="no-referrer"
                   className="h-full w-full rounded-full object-cover"

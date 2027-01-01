@@ -14,25 +14,25 @@
   "categories": ["business", "finance", "productivity"],
   "icons": [
     {
-      "src": "./assets/aistudio/icon-192_b1d485bd.png",
+      "src": "./icons/logo-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "./assets/aistudio/icon-512_952233bf.png",
+      "src": "./icons/logo-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "./assets/aistudio/icon-192-maskable_40d7b0a8.png",
+      "src": "./icons/logo-192-maskable.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "maskable"
     },
     {
-      "src": "./assets/aistudio/icon-512-maskable_23ca7538.png",
+      "src": "./icons/logo-512-maskable.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
@@ -43,25 +43,25 @@
       "name": "নতুন বিক্রয়",
       "short_name": "বিক্রয়",
       "url": "./index.html?view=sales",
-      "icons": [{ "src": "./assets/aistudio/icon-192_b1d485bd.png", "sizes": "192x192" }]
+      "icons": [{ "src": "./icons/logo-192.png", "sizes": "192x192", "type": "image/png" }]
     },
     {
       "name": "নতুন খরচ",
       "short_name": "খরচ",
       "url": "./index.html?view=expense",
-      "icons": [{ "src": "./assets/aistudio/icon-192_b1d485bd.png", "sizes": "192x192" }]
+      "icons": [{ "src": "./icons/logo-192.png", "sizes": "192x192", "type": "image/png" }]
     },
     {
       "name": "বাকি খাতা",
       "short_name": "বাকি",
       "url": "./index.html?view=dues",
-      "icons": [{ "src": "./assets/aistudio/icon-192_b1d485bd.png", "sizes": "192x192" }]
+      "icons": [{ "src": "./icons/logo-192.png", "sizes": "192x192", "type": "image/png" }]
     },
     {
       "name": "সামারি রিপোর্ট",
       "short_name": "সামারি",
       "url": "./index.html?view=summary",
-      "icons": [{ "src": "./assets/aistudio/icon-192_b1d485bd.png", "sizes": "192x192" }]
+      "icons": [{ "src": "./icons/logo-192.png", "sizes": "192x192", "type": "image/png" }]
     }
   ]
 }

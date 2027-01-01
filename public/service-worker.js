@@ -2,17 +2,18 @@
  * মেঘনা ফটোস্ট্যাট ও অনলাইন — Service Worker V6.1
  * GitHub Pages subpath + root domain compatible relative paths
  */
-const CACHE = 'meghna-hisab-pro-v6-3';
+const CACHE = 'meghna-hisab-pro-v6-4';
 const SHELL = [
   './',
   './index.html',
   './manifest.json',
-  './assets/aistudio/Untitled-1_493c81d9.jpg',
-  './assets/aistudio/favicon_50dfdc48.png',
-  './assets/aistudio/icon-192_b1d485bd.png',
-  './assets/aistudio/icon-512_952233bf.png',
-  './assets/aistudio/icon-192-maskable_40d7b0a8.png',
-  './assets/aistudio/icon-512-maskable_23ca7538.png'
+  './icons/logo-favicon.png',
+  './icons/apple-touch-icon.png',
+  './icons/logo-192.png',
+  './icons/logo-512.png',
+  './icons/logo-192-maskable.png',
+  './icons/logo-512-maskable.png',
+  './assets/aistudio/Untitled-1_493c81d9.jpg'
 ];
 
 self.addEventListener('install', (event) => {

@@ -476,7 +476,7 @@ export function ReceiptModal({
       >
         <div className="border-b border-dashed border-slate-300 pb-3 text-center">
           <img
-            src="./assets/aistudio/Untitled-1_493c81d9.jpg"
+            src="./icons/logo-192.png"
             alt={settings.businessName}
             referrerPolicy="no-referrer"
             className="mx-auto mb-2 h-14 w-14 rounded-full object-cover"
