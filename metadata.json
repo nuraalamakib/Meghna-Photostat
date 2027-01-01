@@ -1,0 +1,6 @@
+{
+  "name": "মেঘনা ফটোস্ট্যাট ও অনলাইন — হিসাব",
+  "description": "ফটোকপি, অনলাইন ডিজিটাল সার্ভিস ও স্টেশনারি দোকানের অফলাইন-ফার্স্ট পেশাদার হিসাব ব্যবস্থাপনা (Google Sheet সিঙ্ক ও PWA)।",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

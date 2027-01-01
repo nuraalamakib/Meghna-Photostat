@@ -1,0 +1,67 @@
+{
+  "id": "/",
+  "name": "মেঘনা ফটোস্ট্যাট ও অনলাইন — হিসাব",
+  "short_name": "মেঘনা হিসাব",
+  "description": "ফটোকপি, অনলাইন ডিজিটাল সার্ভিস ও স্টেশনারি দোকানের অফলাইন-ফার্স্ট পেশাদার হিসাব ব্যবস্থাপনা।",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["window-controls-overlay", "standalone"],
+  "orientation": "any",
+  "background_color": "#f4f7f8",
+  "theme_color": "#087f73",
+  "lang": "bn-BD",
+  "categories": ["business", "finance", "productivity"],
+  "icons": [
+    {
+      "src": "/assets/aistudio/icon-192_b1d485bd.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/aistudio/icon-512_952233bf.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/aistudio/icon-192-maskable_40d7b0a8.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/assets/aistudio/icon-512-maskable_23ca7538.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "নতুন বিক্রয়",
+      "short_name": "বিক্রয়",
+      "url": "/?view=sales",
+      "icons": [{ "src": "/assets/aistudio/icon-192_b1d485bd.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "নতুন খরচ",
+      "short_name": "খরচ",
+      "url": "/?view=expense",
+      "icons": [{ "src": "/assets/aistudio/icon-192_b1d485bd.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "বাকি খাতা",
+      "short_name": "বাকি",
+      "url": "/?view=dues",
+      "icons": [{ "src": "/assets/aistudio/icon-192_b1d485bd.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "সামারি রিপোর্ট",
+      "short_name": "সামারি",
+      "url": "/?view=summary",
+      "icons": [{ "src": "/assets/aistudio/icon-192_b1d485bd.png", "sizes": "192x192" }]
+    }
+  ]
+}
