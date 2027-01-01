@@ -1,20 +1,17 @@
 /**
- * মেঘনা ফটোস্ট্যাট ও অনলাইন — Service Worker V6
- * - Offline shell caching
- * - Google Fonts caching (Hind Siliguri + IBM Plex Mono)
- * - Network-first with timeout for navigation (avoids hanging on slow 3G)
- * - Controlled update via SKIP_WAITING message
+ * মেঘনা ফটোস্ট্যাট ও অনলাইন — Service Worker V6.1
+ * GitHub Pages subpath + root domain compatible relative paths
  */
-const CACHE = 'meghna-hisab-pro-v6';
+const CACHE = 'meghna-hisab-pro-v6-1';
 const SHELL = [
-  '/',
-  '/index.html',
-  '/manifest.json',
-  '/assets/aistudio/favicon_50dfdc48.png',
-  '/assets/aistudio/icon-192_b1d485bd.png',
-  '/assets/aistudio/icon-512_952233bf.png',
-  '/assets/aistudio/icon-192-maskable_40d7b0a8.png',
-  '/assets/aistudio/icon-512-maskable_23ca7538.png'
+  './',
+  './index.html',
+  './manifest.json',
+  './assets/aistudio/favicon_50dfdc48.png',
+  './assets/aistudio/icon-192_b1d485bd.png',
+  './assets/aistudio/icon-512_952233bf.png',
+  './assets/aistudio/icon-192-maskable_40d7b0a8.png',
+  './assets/aistudio/icon-512-maskable_23ca7538.png'
 ];
 
 self.addEventListener('install', (event) => {
@@ -59,12 +56,12 @@ self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
   const url = new URL(event.request.url);
 
-  // Never cache Google Apps Script API responses in Service Worker
+  // Never cache Google Apps Script API responses
   if (url.hostname.includes('script.google.com') || url.hostname.includes('googleusercontent.com')) {
     return;
   }
 
-  // Cache-first for Google Fonts (for crisp offline Bengali typography)
+  // Cache-first for Google Fonts
   if (url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com') {
     event.respondWith(
       caches.match(event.request).then(
@@ -84,7 +81,7 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Navigation: network-first with 4.5s timeout fallback to cached shell
+  // Navigation: network-first with timeout fallback to cached index.html
   if (event.request.mode === 'navigate') {
     event.respondWith(
       fetchWithTimeout(event.request, 4500)
@@ -95,7 +92,7 @@ self.addEventListener('fetch', (event) => {
           }
           return res;
         })
-        .catch(() => caches.match('/index.html').then((r) => r || caches.match('/')))
+        .catch(() => caches.match('./index.html').then((r) => r || caches.match('./')))
     );
     return;
   }

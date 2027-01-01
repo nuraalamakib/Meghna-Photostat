@@ -193,7 +193,7 @@ export function LockScreen({ settings, isOnline, onUnlock, lockReason }: LockScr
         }`}
       >
         <img
-          src="/assets/aistudio/icon-192_b1d485bd.png"
+          src="./assets/aistudio/icon-192_b1d485bd.png"
           alt={settings.businessName}
           referrerPolicy="no-referrer"
           className="mx-auto h-18 w-18 rounded-2xl shadow-lg shadow-brand-700/20"

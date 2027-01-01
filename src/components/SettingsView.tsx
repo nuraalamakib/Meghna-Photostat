@@ -548,10 +548,10 @@ export function SettingsView({
 
         <div className="mt-3 divide-y divide-slate-100 dark:divide-slate-800">
           {[
-            { name: 'Code.gs (V6)', desc: 'সেশন টোকেন, হ্যাশড PIN, লকআউট, এডিট/সফট-ডিলিট', path: '/v6/Code.gs', file: 'Code.gs' },
-            { name: 'README-BN.txt', desc: 'বাংলায় ধাপে ধাপে আপডেট করার নির্দেশিকা', path: '/v6/README-BN.txt', file: 'README-BN.txt' },
-            { name: 'manifest.json', desc: 'ইউনিফায়েড নাম ও শর্টকাটসহ PWA ম্যানিফেস্ট', path: '/manifest.json', file: 'manifest.json' },
-            { name: 'service-worker.js', desc: 'অফলাইন ফন্ট ক্যাশ ও ফাস্ট লোড সার্ভিস ওয়ার্কার', path: '/service-worker.js', file: 'service-worker.js' },
+            { name: 'Code.gs (V6)', desc: 'সেশন টোকেন, হ্যাশড PIN, লকআউট, এডিট/সফট-ডিলিট', path: './v6/Code.gs', file: 'Code.gs' },
+            { name: 'README-BN.txt', desc: 'বাংলায় ধাপে ধাপে আপডেট করার নির্দেশিকা', path: './v6/README-BN.txt', file: 'README-BN.txt' },
+            { name: 'manifest.json', desc: 'ইউনিফায়েড নাম ও শর্টকাটসহ PWA ম্যানিফেস্ট', path: './manifest.json', file: 'manifest.json' },
+            { name: 'service-worker.js', desc: 'অফলাইন ফন্ট ক্যাশ ও ফাস্ট লোড সার্ভিস ওয়ার্কার', path: './service-worker.js', file: 'service-worker.js' },
           ].map((f) => (
             <div key={f.path} className="flex flex-wrap items-center justify-between gap-2 py-3">
               <div>

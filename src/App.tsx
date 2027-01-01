@@ -638,7 +638,7 @@ export default function App() {
       <aside className="no-print sticky top-0 hidden h-screen flex-col bg-gradient-to-b from-[#063835] to-[#075e57] px-3.5 py-5 text-white lg:flex">
         <div className="flex items-center gap-3 px-2 pb-6">
           <img
-            src="/assets/aistudio/icon-192_b1d485bd.png"
+            src="./assets/aistudio/icon-192_b1d485bd.png"
             alt={settings.businessName}
             referrerPolicy="no-referrer"
             className="h-10 w-10 shrink-0 rounded-xl shadow-md"
@@ -722,7 +722,7 @@ export default function App() {
           <div className="mx-auto flex max-w-[1360px] items-center justify-between gap-2">
             <div className="flex min-w-0 items-center gap-2.5 lg:hidden">
               <img
-                src="/assets/aistudio/icon-192_b1d485bd.png"
+                src="./assets/aistudio/icon-192_b1d485bd.png"
                 alt={settings.businessName}
                 referrerPolicy="no-referrer"
                 className="h-8 w-8 shrink-0 rounded-lg"

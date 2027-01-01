@@ -35,7 +35,7 @@ export function usePWAInstall() {
 
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker
-        .register('/service-worker.js')
+        .register('./service-worker.js')
         .then((reg) => {
           if (reg.waiting) setWaitingWorker(reg.waiting);
           reg.addEventListener('updatefound', () => {
