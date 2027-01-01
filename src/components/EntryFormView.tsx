@@ -138,24 +138,25 @@ export function EntryFormView({
   const numPaid = Number(enDigits(paidNow).replace(/,/g, '') || 0);
   const previewDue = paymentMethod === 'due' && numAmount > 0 ? Math.max(0, numAmount - numPaid) : 0;
 
+  const sectionGradient: Record<SectionKey, string> = {
+    sales: 'from-emerald-500 to-green-600 shadow-emerald-600/20',
+    expense: 'from-rose-500 to-pink-600 shadow-rose-600/20',
+    purchase: 'from-amber-500 to-orange-500 shadow-amber-500/20',
+    fixed: 'from-indigo-500 to-violet-600 shadow-indigo-600/20',
+  };
+
   return (
-    <div className="space-y-5">
-      <div className="flex flex-wrap items-end justify-between gap-2">
+    <div className="animate-fade-up space-y-5">
+      <div
+        className={`flex flex-wrap items-center justify-between gap-3 rounded-3xl bg-gradient-to-r p-5 text-white shadow-lg ${sectionGradient[section]}`}
+      >
         <div>
-          <h2 className="text-2xl font-bold text-slate-900 dark:text-white">{meta.label}</h2>
-          <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">{meta.subtitle}</p>
+          <h2 className="text-2xl font-bold">{meta.label}</h2>
+          <p className="mt-0.5 text-xs text-white/90">{meta.subtitle}</p>
         </div>
-        <div className="text-right">
-          <p className="text-[11px] text-slate-500 dark:text-slate-400">
-            {rangeText} · মোট
-          </p>
-          <p
-            className={`text-xl font-bold tabular-nums ${
-              meta.isIncome
-                ? 'text-emerald-700 dark:text-emerald-400'
-                : 'text-rose-600 dark:text-rose-400'
-            }`}
-          >
+        <div className="rounded-2xl bg-white/20 px-4 py-2 text-right backdrop-blur-xs">
+          <p className="text-[11px] text-white/85">{rangeText} · মোট</p>
+          <p className="text-xl font-bold tabular-nums">
             {formatMoney(sumAmount(records), digitMode)}
           </p>
         </div>
@@ -338,7 +339,7 @@ export function EntryFormView({
 
         <button
           type="submit"
-          className="mt-4 min-h-[46px] w-full rounded-xl bg-brand-600 px-5 text-sm font-bold text-white shadow-sm transition hover:bg-brand-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
+          className={`mt-4 min-h-[48px] w-full rounded-2xl bg-gradient-to-r px-5 text-sm font-bold text-white shadow-md transition hover:brightness-105 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 ${sectionGradient[section]}`}
         >
           {meta.label} সংরক্ষণ করুন
         </button>

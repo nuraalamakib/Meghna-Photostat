@@ -186,20 +186,26 @@ export function LockScreen({ settings, isOnline, onUnlock, lockReason }: LockScr
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-gradient-to-br from-[#e8f6f4] via-[#f4f7f8] to-[#eef2f6] p-4 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950">
+    <div className="fixed inset-0 z-50 flex items-center justify-center overflow-hidden bg-gradient-to-br from-[#e0efff] via-[#f4f9ff] to-[#e4f8e7] p-4 dark:from-slate-950 dark:via-[#0b1630] dark:to-[#07211b]">
+      {/* Soft decorative background blobs */}
+      <div className="pointer-events-none absolute -left-20 -top-20 h-72 w-72 rounded-full bg-brand-400/20 blur-3xl" />
+      <div className="pointer-events-none absolute -bottom-24 -right-20 h-80 w-80 rounded-full bg-emerald-400/20 blur-3xl" />
+
       <div
-        className={`w-full max-w-[400px] rounded-3xl border border-slate-200/80 bg-white p-6 text-center shadow-xl shadow-brand-900/10 sm:p-8 dark:border-slate-800 dark:bg-slate-900 ${
+        className={`animate-pop-in relative w-full max-w-[400px] rounded-[2rem] border border-white/80 bg-white/95 p-6 text-center shadow-2xl shadow-brand-900/15 backdrop-blur-md sm:p-8 dark:border-slate-800 dark:bg-slate-900/95 ${
           shake ? 'animate-shake' : ''
         }`}
       >
-        <img
-          src="./assets/aistudio/icon-192_b1d485bd.png"
-          alt={settings.businessName}
-          referrerPolicy="no-referrer"
-          className="mx-auto h-18 w-18 rounded-2xl shadow-lg shadow-brand-700/20"
-        />
+        <div className="animate-float-slow mx-auto flex h-24 w-24 items-center justify-center rounded-full bg-white p-1 shadow-xl shadow-brand-600/20 ring-4 ring-brand-100 dark:ring-brand-900/50">
+          <img
+            src="./assets/aistudio/Untitled-1_493c81d9.jpg"
+            alt={settings.businessName}
+            referrerPolicy="no-referrer"
+            className="h-full w-full rounded-full object-cover"
+          />
+        </div>
 
-        <h1 className="mt-4 text-xl font-bold text-slate-900 dark:text-white">
+        <h1 className="mt-4 text-xl font-bold text-brand-800 dark:text-white">
           {settings.businessName}
         </h1>
         <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
@@ -207,7 +213,7 @@ export function LockScreen({ settings, isOnline, onUnlock, lockReason }: LockScr
         </p>
 
         <p
-          className={`mt-4 min-h-[20px] text-xs font-medium ${
+          className={`mt-4 min-h-[20px] text-xs font-semibold ${
             statusTone === 'error'
               ? 'text-rose-600 dark:text-rose-400'
               : statusTone === 'ok'
@@ -237,13 +243,13 @@ export function LockScreen({ settings, isOnline, onUnlock, lockReason }: LockScr
               }}
               placeholder="••••"
               aria-label="PIN"
-              className="min-h-[48px] w-full rounded-2xl border border-slate-200 bg-slate-50 px-12 text-center font-mono text-2xl tracking-[0.4em] text-slate-900 outline-none transition focus:border-brand-500 focus:bg-white focus:ring-2 focus:ring-brand-100 disabled:opacity-60 dark:border-slate-700 dark:bg-slate-800 dark:text-white dark:focus:bg-slate-900 dark:focus:ring-brand-900/50"
+              className="min-h-[52px] w-full rounded-2xl border-2 border-brand-100 bg-brand-50/40 px-12 text-center font-mono text-2xl tracking-[0.42em] text-brand-900 outline-none transition focus:border-brand-500 focus:bg-white focus:ring-4 focus:ring-brand-100 disabled:opacity-60 dark:border-slate-700 dark:bg-slate-800 dark:text-white dark:focus:bg-slate-900 dark:focus:ring-brand-900/50"
             />
             <button
               type="button"
               onClick={() => setShowPin((s) => !s)}
               aria-label={showPin ? 'PIN লুকান' : 'PIN দেখুন'}
-              className="absolute right-2 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-xl text-slate-500 transition hover:bg-slate-200/60 hover:text-brand-700 dark:text-slate-400 dark:hover:bg-slate-700"
+              className="absolute right-2 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-xl text-brand-600 transition hover:bg-brand-100/70 active:scale-95 dark:text-brand-400 dark:hover:bg-slate-700"
             >
               {showPin ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
             </button>
@@ -252,7 +258,7 @@ export function LockScreen({ settings, isOnline, onUnlock, lockReason }: LockScr
           <button
             type="submit"
             disabled={checking || lockoutLeft > 0}
-            className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-2xl bg-brand-600 px-4 py-3 text-sm font-semibold text-white shadow-md shadow-brand-700/20 transition hover:bg-brand-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 disabled:opacity-60"
+            className="flex min-h-[50px] w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-brand-700 via-brand-600 to-emerald-600 px-4 py-3 text-sm font-bold text-white shadow-lg shadow-brand-700/25 transition hover:brightness-110 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 disabled:opacity-60"
           >
             {checking ? (
               <>
@@ -262,7 +268,7 @@ export function LockScreen({ settings, isOnline, onUnlock, lockReason }: LockScr
             ) : (
               <>
                 <Lock className="h-4 w-4" />
-                লগ ইন করুন
+                খুলুন (লগ ইন)
               </>
             )}
           </button>

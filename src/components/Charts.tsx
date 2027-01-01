@@ -10,7 +10,6 @@ interface ChartProps {
 export function IncomeExpenseBarChart({ records, digitMode }: ChartProps) {
   const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
 
-  // Group last 7 active dates (or up to 10 dates inside filtered range)
   const byDate = new Map<string, { income: number; out: number }>();
   for (const r of records) {
     if (!r.date) continue;
@@ -28,7 +27,7 @@ export function IncomeExpenseBarChart({ records, digitMode }: ChartProps) {
   if (days.length === 0) {
     return (
       <div className="flex h-44 items-center justify-center text-xs text-slate-400 dark:text-slate-500">
-        চার্ট দেখার জন্য এই সময়ে কোনো ডাটা নেই
+        গ্রাফ দেখার জন্য এই সময়ে কোনো ডাটা নেই
       </div>
     );
   }
@@ -40,17 +39,17 @@ export function IncomeExpenseBarChart({ records, digitMode }: ChartProps) {
     <div>
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-xs">
         <div className="flex items-center gap-4 text-slate-600 dark:text-slate-300">
-          <span className="flex items-center gap-1.5">
-            <span className="h-2.5 w-2.5 rounded-sm bg-emerald-600" />
+          <span className="flex items-center gap-1.5 font-medium">
+            <span className="h-2.5 w-2.5 rounded-sm bg-gradient-to-t from-emerald-600 to-green-400" />
             বিক্রয়
           </span>
-          <span className="flex items-center gap-1.5">
-            <span className="h-2.5 w-2.5 rounded-sm bg-rose-500" />
+          <span className="flex items-center gap-1.5 font-medium">
+            <span className="h-2.5 w-2.5 rounded-sm bg-gradient-to-t from-rose-600 to-pink-400" />
             মোট ব্যয়
           </span>
         </div>
         {active && (
-          <div className="text-[11px] font-medium tabular-nums text-slate-700 dark:text-slate-200">
+          <div className="animate-pop-in text-[11px] font-semibold tabular-nums text-brand-700 dark:text-brand-300">
             {isoToDisplay(active.date)}: বিক্রয় {formatMoney(active.income, digitMode)} · ব্যয়{' '}
             {formatMoney(active.out, digitMode)}
           </div>
@@ -60,8 +59,8 @@ export function IncomeExpenseBarChart({ records, digitMode }: ChartProps) {
       <div className="overflow-x-auto pb-1">
         <div className="flex h-44 min-w-[260px] items-end justify-between gap-2 border-b border-slate-200 px-1 dark:border-slate-800">
           {days.map((d, idx) => {
-            const incPct = Math.max(d.income > 0 ? 4 : 0, (d.income / maxVal) * 100);
-            const outPct = Math.max(d.out > 0 ? 4 : 0, (d.out / maxVal) * 100);
+            const incPct = Math.max(d.income > 0 ? 6 : 0, (d.income / maxVal) * 100);
+            const outPct = Math.max(d.out > 0 ? 6 : 0, (d.out / maxVal) * 100);
             const isHovered = hoveredIdx === idx;
             return (
               <div
@@ -69,23 +68,23 @@ export function IncomeExpenseBarChart({ records, digitMode }: ChartProps) {
                 onMouseEnter={() => setHoveredIdx(idx)}
                 onMouseLeave={() => setHoveredIdx(null)}
                 onClick={() => setHoveredIdx(idx === hoveredIdx ? null : idx)}
-                className={`flex h-full flex-1 cursor-pointer flex-col items-center justify-end gap-1 rounded-t-lg px-0.5 pt-2 transition-colors ${
-                  isHovered ? 'bg-slate-100/80 dark:bg-slate-800/60' : ''
+                className={`flex h-full flex-1 cursor-pointer flex-col items-center justify-end gap-1 rounded-t-xl px-0.5 pt-2 transition-colors ${
+                  isHovered ? 'bg-brand-50/90 dark:bg-slate-800/70' : ''
                 }`}
               >
                 <div className="flex h-full w-full items-end justify-center gap-1">
                   <div
-                    className="w-2.5 max-w-[14px] flex-1 rounded-t-sm bg-emerald-600 transition-all duration-200 sm:w-3.5"
-                    style={{ height: `${incPct}%` }}
+                    className="animate-grow-bar w-3 max-w-[16px] flex-1 rounded-t-md bg-gradient-to-t from-emerald-600 to-green-400 shadow-xs transition-all duration-200 sm:w-4"
+                    style={{ height: `${incPct}%`, animationDelay: `${idx * 45}ms` }}
                     title={`বিক্রয়: ${formatMoney(d.income, digitMode)}`}
                   />
                   <div
-                    className="w-2.5 max-w-[14px] flex-1 rounded-t-sm bg-rose-500 transition-all duration-200 sm:w-3.5"
-                    style={{ height: `${outPct}%` }}
+                    className="animate-grow-bar w-3 max-w-[16px] flex-1 rounded-t-md bg-gradient-to-t from-rose-600 to-pink-400 shadow-xs transition-all duration-200 sm:w-4"
+                    style={{ height: `${outPct}%`, animationDelay: `${idx * 45 + 30}ms` }}
                     title={`মোট ব্যয়: ${formatMoney(d.out, digitMode)}`}
                   />
                 </div>
-                <span className="pb-1 text-[10px] tabular-nums text-slate-500 dark:text-slate-400">
+                <span className="pb-1 text-[10px] font-medium tabular-nums text-slate-500 dark:text-slate-400">
                   {d.label}
                 </span>
               </div>
@@ -128,7 +127,7 @@ export function ExpenseBreakdownChart({ records, digitMode }: ChartProps) {
             r={radius}
             fill="none"
             stroke="currentColor"
-            strokeWidth="16"
+            strokeWidth="18"
             className="text-slate-100 dark:text-slate-800"
           />
           {parts.map((p) => {
@@ -144,37 +143,46 @@ export function ExpenseBreakdownChart({ records, digitMode }: ChartProps) {
                 r={radius}
                 fill="none"
                 stroke={p.color}
-                strokeWidth="16"
+                strokeWidth="18"
                 strokeDasharray={`${len} ${circumference - len}`}
                 strokeDashoffset={dashOffset}
+                className="transition-all duration-500"
               />
             );
           })}
         </svg>
         <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center text-center">
-          <span className="text-[10px] text-slate-500 dark:text-slate-400">মোট ব্যয়</span>
+          <span className="text-[10px] font-medium text-slate-500 dark:text-slate-400">মোট ব্যয়</span>
           <span className="text-sm font-bold tabular-nums text-slate-900 dark:text-slate-100">
             {formatMoney(total, digitMode)}
           </span>
         </div>
       </div>
 
-      <div className="w-full flex-1 space-y-2.5 sm:max-w-[220px]">
+      <div className="w-full flex-1 space-y-2.5 sm:max-w-[230px]">
         {parts.map((p) => {
           const pct = total > 0 ? Math.round((p.value / total) * 100) : 0;
           return (
-            <div key={p.key} className="flex items-center justify-between gap-2 text-xs">
-              <div className="flex items-center gap-2 text-slate-700 dark:text-slate-200">
-                <span className="h-2.5 w-2.5 shrink-0 rounded-sm" style={{ background: p.color }} />
-                <span>{p.label}</span>
+            <div key={p.key} className="space-y-1">
+              <div className="flex items-center justify-between gap-2 text-xs">
+                <div className="flex items-center gap-2 font-medium text-slate-700 dark:text-slate-200">
+                  <span className="h-2.5 w-2.5 shrink-0 rounded-sm" style={{ background: p.color }} />
+                  <span>{p.label}</span>
+                </div>
+                <div className="text-right tabular-nums">
+                  <span className="font-bold text-slate-900 dark:text-slate-100">
+                    {formatMoney(p.value, digitMode)}
+                  </span>
+                  <span className="ml-1 text-[11px] text-slate-400">
+                    ({formatNumber(pct, digitMode)}%)
+                  </span>
+                </div>
               </div>
-              <div className="text-right tabular-nums">
-                <span className="font-semibold text-slate-900 dark:text-slate-100">
-                  {formatMoney(p.value, digitMode)}
-                </span>
-                <span className="ml-1.5 text-[11px] text-slate-400">
-                  ({formatNumber(pct, digitMode)}%)
-                </span>
+              <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
+                <div
+                  className="h-full rounded-full transition-all duration-500"
+                  style={{ width: `${pct}%`, background: p.color }}
+                />
               </div>
             </div>
           );

@@ -633,16 +633,18 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen bg-[#f4f7f8] text-slate-900 lg:grid lg:grid-cols-[248px_minmax(0,1fr)] dark:bg-slate-950 dark:text-slate-100">
-      {/* Desktop Sidebar */}
-      <aside className="no-print sticky top-0 hidden h-screen flex-col bg-gradient-to-b from-[#063835] to-[#075e57] px-3.5 py-5 text-white lg:flex">
+    <div className="min-h-screen bg-[#f1f6fd] text-slate-900 lg:grid lg:grid-cols-[252px_minmax(0,1fr)] dark:bg-slate-950 dark:text-slate-100">
+      {/* Desktop Sidebar — Meghna Royal Blue -> Deep Navy Gradient */}
+      <aside className="no-print sticky top-0 hidden h-screen flex-col bg-gradient-to-b from-[#002868] via-[#003d91] to-[#0052b8] px-3.5 py-5 text-white shadow-xl lg:flex">
         <div className="flex items-center gap-3 px-2 pb-6">
-          <img
-            src="./assets/aistudio/icon-192_b1d485bd.png"
-            alt={settings.businessName}
-            referrerPolicy="no-referrer"
-            className="h-10 w-10 shrink-0 rounded-xl shadow-md"
-          />
+          <div className="h-11 w-11 shrink-0 overflow-hidden rounded-full bg-white p-0.5 shadow-lg">
+            <img
+              src="./assets/aistudio/Untitled-1_493c81d9.jpg"
+              alt={settings.businessName}
+              referrerPolicy="no-referrer"
+              className="h-full w-full rounded-full object-cover"
+            />
+          </div>
           <div className="min-w-0">
             <h1 className="truncate text-sm font-bold leading-snug">{settings.businessName}</h1>
             <p className="text-[11px] text-teal-100/75">হিসাব ব্যবস্থাপনা</p>
@@ -660,10 +662,10 @@ export default function App() {
                   setActiveView(item.key);
                   window.scrollTo({ top: 0, behavior: 'smooth' });
                 }}
-                className={`flex min-h-[42px] w-full items-center justify-between gap-2.5 rounded-xl px-3 text-left text-sm transition ${
+                className={`flex min-h-[42px] w-full items-center justify-between gap-2.5 rounded-xl px-3 text-left text-sm transition active:scale-[0.98] ${
                   active
-                    ? 'bg-white/15 font-semibold text-white shadow-xs'
-                    : 'text-teal-50/80 hover:bg-white/10 hover:text-white'
+                    ? 'bg-gradient-to-r from-sky-400/30 to-emerald-400/30 font-bold text-white shadow-sm ring-1 ring-white/25'
+                    : 'text-blue-100/85 hover:bg-white/10 hover:text-white'
                 }`}
               >
                 <span className="flex items-center gap-2.5 truncate">
@@ -721,12 +723,14 @@ export default function App() {
         <header className="no-print sticky top-0 z-30 border-b border-slate-200/80 bg-white/90 px-3 py-2.5 backdrop-blur-md sm:px-6 dark:border-slate-800 dark:bg-slate-900/90">
           <div className="mx-auto flex max-w-[1360px] items-center justify-between gap-2">
             <div className="flex min-w-0 items-center gap-2.5 lg:hidden">
-              <img
-                src="./assets/aistudio/icon-192_b1d485bd.png"
-                alt={settings.businessName}
-                referrerPolicy="no-referrer"
-                className="h-8 w-8 shrink-0 rounded-lg"
-              />
+              <div className="h-9 w-9 shrink-0 overflow-hidden rounded-full bg-white p-0.5 shadow-sm ring-1 ring-brand-100">
+                <img
+                  src="./assets/aistudio/Untitled-1_493c81d9.jpg"
+                  alt={settings.businessName}
+                  referrerPolicy="no-referrer"
+                  className="h-full w-full rounded-full object-cover"
+                />
+              </div>
               <span className="truncate text-sm font-bold text-slate-900 dark:text-white">
                 {settings.businessName}
               </span>
@@ -926,13 +930,19 @@ export default function App() {
                   setActiveView(item.key);
                   window.scrollTo({ top: 0, behavior: 'smooth' });
                 }}
-                className={`flex min-h-[54px] flex-col items-center justify-center gap-0.5 text-[10px] transition ${
+                className={`flex min-h-[56px] flex-col items-center justify-center gap-0.5 text-[10px] transition active:scale-95 ${
                   active
                     ? 'font-bold text-brand-700 dark:text-brand-400'
                     : 'font-medium text-slate-500 dark:text-slate-400'
                 }`}
               >
-                {item.icon}
+                <span
+                  className={`flex h-7 w-11 items-center justify-center rounded-xl transition-colors ${
+                    active ? 'bg-brand-100 text-brand-700 dark:bg-brand-900/50 dark:text-brand-300' : ''
+                  }`}
+                >
+                  {item.icon}
+                </span>
                 <span>{item.shortLabel}</span>
               </button>
             );
@@ -985,14 +995,14 @@ export default function App() {
       {toast && (
         <div
           role="status"
-          className={`no-print fixed left-1/2 top-16 z-[60] max-w-[92vw] -translate-x-1/2 rounded-xl px-4 py-2.5 text-xs font-semibold text-white shadow-xl transition ${
+          className={`animate-toast-in no-print fixed left-1/2 top-16 z-[60] max-w-[92vw] -translate-x-1/2 rounded-2xl px-4 py-2.5 text-xs font-bold text-white shadow-xl ${
             toast.tone === 'success'
-              ? 'bg-emerald-700'
+              ? 'bg-emerald-600'
               : toast.tone === 'error'
                 ? 'bg-rose-600'
                 : toast.tone === 'warning'
                   ? 'bg-amber-600'
-                  : 'bg-slate-900'
+                  : 'bg-brand-700'
           }`}
         >
           {toast.text}

@@ -201,10 +201,10 @@ export function SettingsView({
   };
 
   return (
-    <div className="space-y-5">
-      <div>
-        <h2 className="text-2xl font-bold text-slate-900 dark:text-white">সেটিংস ও আপগ্রেড</h2>
-        <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+    <div className="animate-fade-up space-y-5">
+      <div className="rounded-3xl bg-gradient-to-r from-[#002868] via-[#0052b8] to-sky-500 p-5 text-white shadow-lg shadow-brand-700/20">
+        <h2 className="text-2xl font-bold">সেটিংস ও আপগ্রেড</h2>
+        <p className="mt-0.5 text-xs text-white/90">
           দোকানের তথ্য, নিরাপত্তা, থিম, ব্যাকআপ এবং Apps Script V6 ফাইল
         </p>
       </div>

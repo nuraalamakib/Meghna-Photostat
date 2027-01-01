@@ -64,7 +64,7 @@ function ModalShell({
       onClick={onClose}
     >
       <div
-        className={`max-h-[90vh] w-full ${maxWidth} overflow-y-auto rounded-t-3xl bg-white p-5 shadow-2xl sm:rounded-3xl sm:p-6 dark:bg-slate-900`}
+        className={`animate-sheet-up max-h-[90vh] w-full ${maxWidth} overflow-y-auto rounded-t-3xl bg-white p-5 shadow-2xl sm:animate-pop-in sm:rounded-3xl sm:p-6 dark:bg-slate-900`}
         onClick={(e) => e.stopPropagation()}
       >
         <div className="mx-auto mb-3 h-1 w-10 rounded-full bg-slate-200 sm:hidden dark:bg-slate-700" />
@@ -475,7 +475,13 @@ export function ReceiptModal({
         onClick={(e) => e.stopPropagation()}
       >
         <div className="border-b border-dashed border-slate-300 pb-3 text-center">
-          <h3 className="text-lg font-bold">{settings.businessName}</h3>
+          <img
+            src="./assets/aistudio/Untitled-1_493c81d9.jpg"
+            alt={settings.businessName}
+            referrerPolicy="no-referrer"
+            className="mx-auto mb-2 h-14 w-14 rounded-full object-cover"
+          />
+          <h3 className="text-lg font-bold text-brand-800">{settings.businessName}</h3>
           <p className="text-xs text-slate-600">{settings.subtitle}</p>
           {settings.address && <p className="mt-0.5 text-[11px] text-slate-500">{settings.address}</p>}
           {settings.phone && <p className="text-[11px] tabular-nums text-slate-500">মোবাইল: {settings.phone}</p>}

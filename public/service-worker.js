@@ -2,11 +2,12 @@
  * মেঘনা ফটোস্ট্যাট ও অনলাইন — Service Worker V6.1
  * GitHub Pages subpath + root domain compatible relative paths
  */
-const CACHE = 'meghna-hisab-pro-v6-1';
+const CACHE = 'meghna-hisab-pro-v6-2';
 const SHELL = [
   './',
   './index.html',
   './manifest.json',
+  './assets/aistudio/Untitled-1_493c81d9.jpg',
   './assets/aistudio/favicon_50dfdc48.png',
   './assets/aistudio/icon-192_b1d485bd.png',
   './assets/aistudio/icon-512_952233bf.png',

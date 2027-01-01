@@ -127,11 +127,11 @@ export function SummaryView({
   };
 
   return (
-    <div className="space-y-5">
-      <div className="flex flex-wrap items-end justify-between gap-2">
+    <div className="animate-fade-up space-y-5">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-3xl bg-gradient-to-r from-[#003d91] via-[#0068c9] to-[#129927] p-5 text-white shadow-lg shadow-brand-700/20">
         <div>
-          <h2 className="text-2xl font-bold text-slate-900 dark:text-white">সামারি ও রিপোর্ট</h2>
-          <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+          <h2 className="text-2xl font-bold">সামারি ও রিপোর্ট</h2>
+          <p className="mt-0.5 text-xs text-white/90">
             নির্দিষ্ট বছর ও মাসের সম্পূর্ণ হিসাব, তুলনা ও এক্সপোর্ট
           </p>
         </div>
@@ -139,10 +139,10 @@ export function SummaryView({
         <button
           type="button"
           onClick={() => setShowBin((s) => !s)}
-          className={`inline-flex min-h-[38px] items-center gap-1.5 rounded-xl px-3.5 text-xs font-semibold transition ${
+          className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-xl px-3.5 text-xs font-bold transition active:scale-95 ${
             showBin
-              ? 'bg-rose-600 text-white'
-              : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200'
+              ? 'bg-rose-600 text-white shadow-md'
+              : 'bg-white/20 text-white backdrop-blur-xs hover:bg-white/30'
           }`}
         >
           <Trash2 className="h-3.5 w-3.5" />

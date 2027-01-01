@@ -139,7 +139,7 @@ export const SECTION_META: Record<
     detailsPlaceholder: 'দোকান ভাড়া, বিদ্যুৎ, ইন্টারনেট...',
     presets: ['দোকান ভাড়া', 'বিদ্যুৎ বিল', 'ইন্টারনেট বিল', 'কর্মচারী বেতন', 'মেশিন সার্ভিসিং'],
     isIncome: false,
-    colorHex: '#7c3aed',
+    colorHex: '#6366f1',
   },
 };
 
