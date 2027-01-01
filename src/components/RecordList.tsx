@@ -39,19 +39,19 @@ interface RecordListProps {
 
 const SECTION_VISUAL: Record<SectionKey, { iconBg: string; icon: React.ReactNode }> = {
   sales: {
-    iconBg: 'bg-gradient-to-br from-emerald-500 to-green-600 text-white shadow-emerald-500/20',
+    iconBg: 'bg-emerald-50 text-emerald-700 border border-emerald-100 dark:bg-emerald-950/50 dark:text-emerald-400 dark:border-emerald-900/50',
     icon: <ArrowUpRight className="h-4 w-4" />,
   },
   expense: {
-    iconBg: 'bg-gradient-to-br from-rose-500 to-pink-600 text-white shadow-rose-500/20',
+    iconBg: 'bg-rose-50 text-rose-700 border border-rose-100 dark:bg-rose-950/50 dark:text-rose-400 dark:border-rose-900/50',
     icon: <ArrowDownRight className="h-4 w-4" />,
   },
   purchase: {
-    iconBg: 'bg-gradient-to-br from-amber-500 to-orange-500 text-white shadow-amber-500/20',
+    iconBg: 'bg-amber-50 text-amber-700 border border-amber-100 dark:bg-amber-950/50 dark:text-amber-400 dark:border-amber-900/50',
     icon: <ShoppingBag className="h-4 w-4" />,
   },
   fixed: {
-    iconBg: 'bg-gradient-to-br from-indigo-500 to-violet-600 text-white shadow-indigo-500/20',
+    iconBg: 'bg-slate-100 text-slate-700 border border-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700',
     icon: <Wallet className="h-4 w-4" />,
   },
 };

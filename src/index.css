@@ -4,19 +4,19 @@
 @theme {
   --font-sans: "Hind Siliguri", system-ui, -apple-system, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
-  /* Brand palette extracted from Meghna Photostat & Online logo */
-  --color-brand-50: #eef6ff;
-  --color-brand-100: #d9ebff;
-  --color-brand-200: #b3d7ff;
-  --color-brand-300: #7cbaff;
-  --color-brand-400: #3d94f6;
-  --color-brand-500: #0077d4;
-  --color-brand-600: #0052b8;
-  --color-brand-700: #003d91;
-  --color-brand-800: #002d6e;
-  --color-brand-900: #002152;
-  --color-meghna-green: #129927;
-  --color-meghna-sky: #0ea5e9;
+  /* Calm, eye-friendly corporate slate-blue palette */
+  --color-brand-50: #f1f5f9;
+  --color-brand-100: #e2e8f0;
+  --color-brand-200: #cbd5e1;
+  --color-brand-300: #94a3b8;
+  --color-brand-400: #64748b;
+  --color-brand-500: #335c85;
+  --color-brand-600: #1e3a5f;
+  --color-brand-700: #172e4d;
+  --color-brand-800: #11223a;
+  --color-brand-900: #0c1829;
+  --color-meghna-green: #15803d;
+  --color-meghna-sky: #0369a1;
 }
 
 @layer base {

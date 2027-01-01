@@ -109,7 +109,7 @@ export const SECTION_META: Record<
       'স্টেশনারি',
     ],
     isIncome: true,
-    colorHex: '#059669',
+    colorHex: '#0f766e',
   },
   expense: {
     label: 'দৈনিক খরচ',
@@ -119,7 +119,7 @@ export const SECTION_META: Record<
     detailsPlaceholder: 'খরচের বিবরণ লিখুন',
     presets: ['চা / নাস্তা', 'যাতায়াত', 'খুচরা কাগজ', 'কুরিয়ার', 'মেরামত', 'পরিষ্কার সামগ্রী'],
     isIncome: false,
-    colorHex: '#e11d48',
+    colorHex: '#be123c',
   },
   purchase: {
     label: 'মাল ক্রয়',
@@ -129,7 +129,7 @@ export const SECTION_META: Record<
     detailsPlaceholder: 'কাগজ, কালি, টোনার, স্টেশনারি...',
     presets: ['A4 কাগজ রিম', 'ফটোকপি টোনার', 'প্রিন্টার কালি', 'স্টেশনারি মাল', 'লামিনেশন পাউচ', 'খাম ও ফাইল'],
     isIncome: false,
-    colorHex: '#d97706',
+    colorHex: '#b45309',
   },
   fixed: {
     label: 'স্থায়ী খরচ',
@@ -139,7 +139,7 @@ export const SECTION_META: Record<
     detailsPlaceholder: 'দোকান ভাড়া, বিদ্যুৎ, ইন্টারনেট...',
     presets: ['দোকান ভাড়া', 'বিদ্যুৎ বিল', 'ইন্টারনেট বিল', 'কর্মচারী বেতন', 'মেশিন সার্ভিসিং'],
     isIncome: false,
-    colorHex: '#6366f1',
+    colorHex: '#475569',
   },
 };
 

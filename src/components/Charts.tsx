@@ -40,16 +40,16 @@ export function IncomeExpenseBarChart({ records, digitMode }: ChartProps) {
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-xs">
         <div className="flex items-center gap-4 text-slate-600 dark:text-slate-300">
           <span className="flex items-center gap-1.5 font-medium">
-            <span className="h-2.5 w-2.5 rounded-sm bg-gradient-to-t from-emerald-600 to-green-400" />
+            <span className="h-2.5 w-2.5 rounded-sm bg-[#0f766e]" />
             বিক্রয়
           </span>
           <span className="flex items-center gap-1.5 font-medium">
-            <span className="h-2.5 w-2.5 rounded-sm bg-gradient-to-t from-rose-600 to-pink-400" />
+            <span className="h-2.5 w-2.5 rounded-sm bg-[#be123c]" />
             মোট ব্যয়
           </span>
         </div>
         {active && (
-          <div className="animate-pop-in text-[11px] font-semibold tabular-nums text-brand-700 dark:text-brand-300">
+          <div className="animate-pop-in text-[11px] font-semibold tabular-nums text-slate-700 dark:text-slate-200">
             {isoToDisplay(active.date)}: বিক্রয় {formatMoney(active.income, digitMode)} · ব্যয়{' '}
             {formatMoney(active.out, digitMode)}
           </div>
@@ -69,18 +69,18 @@ export function IncomeExpenseBarChart({ records, digitMode }: ChartProps) {
                 onMouseLeave={() => setHoveredIdx(null)}
                 onClick={() => setHoveredIdx(idx === hoveredIdx ? null : idx)}
                 className={`flex h-full flex-1 cursor-pointer flex-col items-center justify-end gap-1 rounded-t-xl px-0.5 pt-2 transition-colors ${
-                  isHovered ? 'bg-brand-50/90 dark:bg-slate-800/70' : ''
+                  isHovered ? 'bg-slate-100/80 dark:bg-slate-800/70' : ''
                 }`}
               >
                 <div className="flex h-full w-full items-end justify-center gap-1">
                   <div
-                    className="animate-grow-bar w-3 max-w-[16px] flex-1 rounded-t-md bg-gradient-to-t from-emerald-600 to-green-400 shadow-xs transition-all duration-200 sm:w-4"
-                    style={{ height: `${incPct}%`, animationDelay: `${idx * 45}ms` }}
+                    className="animate-grow-bar w-3 max-w-[16px] flex-1 rounded-t-sm bg-[#0f766e]/85 transition-all duration-200 hover:bg-[#0f766e] sm:w-3.5"
+                    style={{ height: `${incPct}%`, animationDelay: `${idx * 40}ms` }}
                     title={`বিক্রয়: ${formatMoney(d.income, digitMode)}`}
                   />
                   <div
-                    className="animate-grow-bar w-3 max-w-[16px] flex-1 rounded-t-md bg-gradient-to-t from-rose-600 to-pink-400 shadow-xs transition-all duration-200 sm:w-4"
-                    style={{ height: `${outPct}%`, animationDelay: `${idx * 45 + 30}ms` }}
+                    className="animate-grow-bar w-3 max-w-[16px] flex-1 rounded-t-sm bg-[#be123c]/80 transition-all duration-200 hover:bg-[#be123c] sm:w-3.5"
+                    style={{ height: `${outPct}%`, animationDelay: `${idx * 40 + 25}ms` }}
                     title={`মোট ব্যয়: ${formatMoney(d.out, digitMode)}`}
                   />
                 </div>

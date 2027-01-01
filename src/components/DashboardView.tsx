@@ -6,7 +6,6 @@ import {
   CalendarDays,
   ChevronDown,
   ChevronUp,
-  Plus,
   RefreshCw,
   ShoppingBag,
   TrendingDown,
@@ -171,44 +170,13 @@ export function DashboardView({
     onApplyFilter(range);
   };
 
-  const quickActions: Array<{
-    view: SectionKey;
-    label: string;
-    gradient: string;
-    icon: React.ReactNode;
-  }> = [
-    {
-      view: 'sales',
-      label: 'বিক্রয় লিখুন',
-      gradient: 'from-emerald-500 to-green-600 shadow-emerald-600/20',
-      icon: <Plus className="h-4 w-4" />,
-    },
-    {
-      view: 'expense',
-      label: 'খরচ লিখুন',
-      gradient: 'from-rose-500 to-pink-600 shadow-rose-600/20',
-      icon: <Plus className="h-4 w-4" />,
-    },
-    {
-      view: 'purchase',
-      label: 'মাল ক্রয়',
-      gradient: 'from-amber-500 to-orange-500 shadow-amber-500/20',
-      icon: <Plus className="h-4 w-4" />,
-    },
-    {
-      view: 'fixed',
-      label: 'স্থায়ী খরচ',
-      gradient: 'from-indigo-500 to-violet-600 shadow-indigo-600/20',
-      icon: <Plus className="h-4 w-4" />,
-    },
-  ];
-
   const kpis: Array<{
     key: SectionKey;
     label: string;
     value: number;
     count: number;
-    cardGradient: string;
+    valueColor: string;
+    iconBg: string;
     icon: React.ReactNode;
   }> = [
     {
@@ -216,92 +184,64 @@ export function DashboardView({
       label: 'মোট বিক্রয়',
       value: sSum,
       count: sales.length,
-      cardGradient: 'from-emerald-500 to-green-600 shadow-emerald-600/20',
-      icon: <ArrowUpRight className="h-5 w-5" />,
+      valueColor: 'text-emerald-700 dark:text-emerald-400',
+      iconBg: 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-400',
+      icon: <ArrowUpRight className="h-4 w-4" />,
     },
     {
       key: 'expense',
       label: 'দৈনিক খরচ',
       value: eSum,
       count: expense.length,
-      cardGradient: 'from-rose-500 to-pink-600 shadow-rose-600/20',
-      icon: <ArrowDownRight className="h-5 w-5" />,
+      valueColor: 'text-rose-700 dark:text-rose-400',
+      iconBg: 'bg-rose-50 text-rose-700 dark:bg-rose-950/50 dark:text-rose-400',
+      icon: <ArrowDownRight className="h-4 w-4" />,
     },
     {
       key: 'purchase',
       label: 'মাল ক্রয়',
       value: pSum,
       count: purchase.length,
-      cardGradient: 'from-amber-500 to-orange-500 shadow-amber-500/20',
-      icon: <ShoppingBag className="h-5 w-5" />,
+      valueColor: 'text-amber-700 dark:text-amber-400',
+      iconBg: 'bg-amber-50 text-amber-700 dark:bg-amber-950/50 dark:text-amber-400',
+      icon: <ShoppingBag className="h-4 w-4" />,
     },
     {
       key: 'fixed',
       label: 'স্থায়ী খরচ',
       value: fSum,
       count: fixed.length,
-      cardGradient: 'from-indigo-500 to-violet-600 shadow-indigo-600/20',
-      icon: <Wallet className="h-5 w-5" />,
+      valueColor: 'text-slate-800 dark:text-slate-200',
+      iconBg: 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300',
+      icon: <Wallet className="h-4 w-4" />,
     },
   ];
 
   return (
     <div className="space-y-5">
-      {/* Friendly Welcome Hero + Quick Add Row */}
-      <div className="animate-fade-up rounded-3xl border border-brand-100 bg-white p-4 shadow-sm sm:p-5 dark:border-slate-800 dark:bg-slate-900">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-3">
-            <img
-              src="./assets/aistudio/Untitled-1_493c81d9.jpg"
-              alt={settings.businessName}
-              referrerPolicy="no-referrer"
-              className="hidden h-12 w-12 rounded-full border border-brand-100 bg-white object-cover shadow-sm sm:block"
-            />
-            <div>
-              <h2 className="text-xl font-bold text-slate-900 sm:text-2xl dark:text-white">
-                আসসালামু আলাইকুম, শুভ দিন!
-              </h2>
-              <p className="text-xs text-slate-500 dark:text-slate-400">
-                {rangeText}
-                {lastSyncedText ? ` · শেষ সিঙ্ক: ${lastSyncedText}` : ''}
-              </p>
-            </div>
-          </div>
-
-          <button
-            type="button"
-            onClick={() => onNavigate('summary')}
-            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl bg-brand-50 px-3.5 text-xs font-bold text-brand-700 transition hover:bg-brand-100 active:scale-95 dark:bg-brand-900/40 dark:text-brand-300"
-          >
-            <BarChart3 className="h-4 w-4" />
-            মাসিক রিপোর্ট
-          </button>
-        </div>
-
-        {/* 1-Tap Friendly Quick Add Buttons */}
-        <div className="mt-4">
-          <p className="mb-2 text-[11px] font-semibold text-slate-500 dark:text-slate-400">
-            দ্রুত নতুন হিসাব যোগ করুন
+      {/* Clean Header */}
+      <div className="animate-fade-up flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 className="text-2xl font-bold text-slate-900 dark:text-white">ড্যাশবোর্ড</h2>
+          <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+            {rangeText}
+            {lastSyncedText ? ` · শেষ সিঙ্ক: ${lastSyncedText}` : ''}
           </p>
-          <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
-            {quickActions.map((act) => (
-              <button
-                key={act.view}
-                type="button"
-                onClick={() => onNavigate(act.view)}
-                className={`flex min-h-[46px] items-center justify-center gap-1.5 rounded-2xl bg-gradient-to-r px-3 text-xs font-bold text-white shadow-md transition hover:-translate-y-0.5 hover:brightness-105 active:scale-[0.97] sm:text-sm ${act.gradient}`}
-              >
-                {act.icon}
-                <span>{act.label}</span>
-              </button>
-            ))}
-          </div>
         </div>
+
+        <button
+          type="button"
+          onClick={() => onNavigate('summary')}
+          className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 text-xs font-semibold text-slate-700 shadow-xs transition hover:border-slate-300 hover:bg-slate-50 active:scale-95 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
+        >
+          <BarChart3 className="h-4 w-4 text-brand-600 dark:text-slate-300" />
+          মাসিক রিপোর্ট
+        </button>
       </div>
 
       {/* Fixed Expense Monthly Reminder */}
       {!hasFixedThisMonth && !dismissFixedReminder && (
-        <div className="animate-fade-up flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-amber-200 bg-amber-50 px-4 py-2.5 text-xs text-amber-900 dark:border-amber-800/60 dark:bg-amber-950/40 dark:text-amber-200">
+        <div className="animate-fade-up flex flex-wrap items-center justify-between gap-2 rounded-xl border border-amber-200/80 bg-amber-50/70 px-4 py-2.5 text-xs text-amber-900 dark:border-amber-900/60 dark:bg-amber-950/30 dark:text-amber-200">
           <div className="flex items-center gap-2">
             <AlertCircle className="h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400" />
             <span>চলতি মাসে এখনো ভাড়া, বিদ্যুৎ বা ইন্টারনেট বিল এন্ট্রি হয়নি।</span>
@@ -310,7 +250,7 @@ export function DashboardView({
             <button
               type="button"
               onClick={() => onNavigate('fixed')}
-              className="font-bold underline hover:no-underline"
+              className="font-semibold underline hover:no-underline"
             >
               এখনই লিখুন
             </button>
@@ -325,10 +265,10 @@ export function DashboardView({
         </div>
       )}
 
-      {/* Simple Quick Date Chips */}
+      {/* Calm Quick Date Chips */}
       <div className="animate-fade-up stagger-1 space-y-2.5">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex flex-wrap items-center gap-1.5">
+          <div className="flex flex-wrap items-center gap-1 rounded-xl border border-slate-200/80 bg-white p-1 dark:border-slate-800 dark:bg-slate-900">
             {([
               { id: 'today', label: 'আজ' },
               { id: 'yesterday', label: 'গতকাল' },
@@ -343,10 +283,10 @@ export function DashboardView({
                   key={chip.id}
                   type="button"
                   onClick={() => applyPreset(chip.id)}
-                  className={`min-h-[36px] rounded-xl px-3.5 text-xs font-bold transition active:scale-95 ${
+                  className={`min-h-[32px] rounded-lg px-3 text-xs font-medium transition active:scale-95 ${
                     active
-                      ? 'bg-brand-600 text-white shadow-sm shadow-brand-600/25'
-                      : 'bg-white text-slate-600 shadow-xs hover:bg-brand-50 hover:text-brand-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800'
+                      ? 'bg-brand-600 font-semibold text-white'
+                      : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800'
                   }`}
                 >
                   {chip.label}
@@ -358,7 +298,7 @@ export function DashboardView({
           <button
             type="button"
             onClick={() => setShowCustomDate((s) => !s)}
-            className="inline-flex min-h-[36px] items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 text-xs font-semibold text-slate-600 transition hover:border-brand-300 hover:text-brand-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300"
+            className="inline-flex min-h-[38px] items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 text-xs font-medium text-slate-600 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300"
           >
             <CalendarDays className="h-3.5 w-3.5" />
             অন্য তারিখ
@@ -367,7 +307,7 @@ export function DashboardView({
         </div>
 
         {showCustomDate && (
-          <div className="animate-pop-in rounded-2xl border border-brand-100 bg-white p-3.5 shadow-xs dark:border-slate-800 dark:bg-slate-900">
+          <div className="animate-pop-in rounded-2xl border border-slate-200/80 bg-white p-3.5 shadow-xs dark:border-slate-800 dark:bg-slate-900">
             <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-[1fr_1fr_auto] sm:items-end">
               <DateField
                 id="dash-from"
@@ -386,7 +326,7 @@ export function DashboardView({
               <button
                 type="button"
                 onClick={applyManual}
-                className="col-span-2 min-h-[40px] rounded-xl bg-brand-600 px-5 text-xs font-bold text-white transition hover:bg-brand-700 active:scale-95 sm:col-span-1"
+                className="col-span-2 min-h-[40px] rounded-xl bg-brand-600 px-5 text-xs font-semibold text-white transition hover:bg-brand-700 active:scale-95 sm:col-span-1"
               >
                 হিসাব দেখুন
               </button>
@@ -395,91 +335,85 @@ export function DashboardView({
         )}
       </div>
 
-      {/* Big Friendly Net Balance Hero Card (Royal Blue -> Green from Logo!) */}
+      {/* Calm Executive Net Balance Card */}
       <div
-        className={`animate-fade-up stagger-2 relative overflow-hidden rounded-3xl p-5 text-white shadow-xl sm:p-6 ${
+        className={`animate-fade-up stagger-2 rounded-2xl p-5 text-white shadow-sm sm:p-6 ${
           net >= 0
-            ? 'bg-gradient-to-r from-[#003d91] via-[#0068c9] to-[#129927] shadow-brand-800/20'
-            : 'bg-gradient-to-r from-rose-700 via-rose-600 to-orange-500 shadow-rose-800/20'
+            ? 'bg-[#132946] dark:bg-slate-800'
+            : 'bg-[#7f1d1d]'
         }`}
       >
-        <div className="pointer-events-none absolute -right-12 -top-12 h-44 w-44 rounded-full bg-white/10 blur-xl" />
-        <div className="pointer-events-none absolute -bottom-14 left-12 h-36 w-36 rounded-full bg-white/10 blur-2xl" />
-
-        <div className="relative flex flex-wrap items-center justify-between gap-4">
+        <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
-            <div className="flex items-center gap-1.5 text-xs font-semibold text-white/90">
-              {net >= 0 ? <TrendingUp className="h-4 w-4" /> : <TrendingDown className="h-4 w-4" />}
-              <span>
-                {net >= 0 ? 'নিট লাভ / উদ্বৃত্ত হিসাব' : 'নিট ঘাটতি / খরচ বেশি'}
-              </span>
+            <div className="flex items-center gap-1.5 text-xs font-medium text-slate-300">
+              {net >= 0 ? <TrendingUp className="h-4 w-4 text-emerald-400" /> : <TrendingDown className="h-4 w-4 text-rose-300" />}
+              <span>{net >= 0 ? 'নিট হিসাব · লাভ / উদ্বৃত্ত' : 'নিট হিসাব · ঘাটতি'}</span>
             </div>
-            <p className="mt-1 text-3xl font-bold tabular-nums sm:text-4xl">
+            <p className="mt-1.5 text-3xl font-bold tabular-nums tracking-tight sm:text-4xl">
               {formatMoney(net, mode)}
             </p>
-            <p className="mt-1 text-xs text-white/85">
-              সহজ হিসাব: মোট বিক্রয় থেকে সব খরচ ও ক্রয় বাদ দিয়ে এই টাকা
+            <p className="mt-1 text-xs text-slate-300/85">
+              বিক্রয় − দৈনিক খরচ − মাল ক্রয় − স্থায়ী খরচ
             </p>
           </div>
 
-          <div className="flex items-center gap-2.5">
-            {totalDueFiltered > 0 && (
-              <button
-                type="button"
-                onClick={() => onNavigate('dues')}
-                className="rounded-2xl bg-white/20 px-4 py-2.5 text-left backdrop-blur-sm transition hover:bg-white/30 active:scale-95"
-              >
-                <span className="block text-[10px] font-medium text-white/90">কাস্টমারের বাকি</span>
-                <span className="text-base font-bold tabular-nums">
-                  {formatMoney(totalDueFiltered, mode)}
-                </span>
-              </button>
-            )}
-          </div>
+          {totalDueFiltered > 0 && (
+            <button
+              type="button"
+              onClick={() => onNavigate('dues')}
+              className="rounded-xl border border-white/15 bg-white/10 px-4 py-2.5 text-left transition hover:bg-white/15 active:scale-95"
+            >
+              <span className="block text-[11px] text-slate-200">মোট বাকি</span>
+              <span className="text-base font-bold tabular-nums text-white">
+                {formatMoney(totalDueFiltered, mode)}
+              </span>
+            </button>
+          )}
         </div>
       </div>
 
-      {/* 4 Vibrant Colorful Category Stat Cards */}
+      {/* 4 Clean White KPI Cards (Gentle Tint Icons Only — Easy on Eyes!) */}
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         {kpis.map((item, idx) => (
           <button
             key={item.key}
             type="button"
             onClick={() => onOpenDetail(item.key)}
-            style={{ animationDelay: `${140 + idx * 55}ms` }}
-            className={`animate-fade-up group relative flex flex-col overflow-hidden rounded-3xl bg-gradient-to-br p-4 text-left text-white shadow-lg transition hover:-translate-y-1 hover:shadow-xl active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 sm:p-5 ${item.cardGradient}`}
+            style={{ animationDelay: `${120 + idx * 45}ms` }}
+            className="animate-fade-up flex flex-col rounded-2xl border border-slate-200/80 bg-white p-4 text-left shadow-xs transition hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-sm active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-slate-700"
           >
-            <div className="pointer-events-none absolute -right-5 -top-5 h-20 w-20 rounded-full bg-white/15 transition-transform duration-300 group-hover:scale-125" />
-            <div className="relative flex items-center justify-between gap-2">
-              <span className="text-xs font-semibold text-white/90">{item.label}</span>
-              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-white/20 backdrop-blur-xs">
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-xs font-medium text-slate-500 dark:text-slate-400">
+                {item.label}
+              </span>
+              <span className={`flex h-8 w-8 items-center justify-center rounded-lg ${item.iconBg}`}>
                 {item.icon}
               </span>
             </div>
-            <p className="relative mt-3 text-xl font-bold tabular-nums sm:text-2xl">
+            <p className={`mt-2.5 text-xl font-bold tabular-nums ${item.valueColor}`}>
               {formatMoney(item.value, mode)}
             </p>
-            <p className="relative mt-1 text-[11px] text-white/85">
-              {formatNumber(item.count, mode)}টি এন্ট্রি · বিস্তারিত দেখুন
+            <p className="mt-1 text-[11px] text-slate-400 dark:text-slate-500">
+              {formatNumber(item.count, mode)}টি এন্ট্রি · বিস্তারিত
             </p>
           </button>
         ))}
       </div>
 
-      {/* Recent Entries (Immediately Easy to Scan!) */}
-      <div className="animate-fade-up stagger-4 rounded-3xl border border-slate-200/80 bg-white p-4 shadow-sm sm:p-5 dark:border-slate-800 dark:bg-slate-900">
+      {/* Recent Entries */}
+      <div className="animate-fade-up stagger-4 rounded-2xl border border-slate-200/80 bg-white p-4 shadow-xs sm:p-5 dark:border-slate-800 dark:bg-slate-900">
         <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
           <div>
             <h3 className="text-base font-bold text-slate-900 dark:text-white">সাম্প্রতিক হিসাব</h3>
             <p className="text-[11px] text-slate-500 dark:text-slate-400">
-              সবুজ = আয় · লাল = খরচ · কমলা = ক্রয় · বেগুনি = স্থায়ী খরচ
+              সবুজ (+) বিক্রয় · লাল (−) খরচ ও ক্রয়
             </p>
           </div>
           <button
             type="button"
             onClick={onRefresh}
             disabled={isSyncing}
-            className="inline-flex min-h-[38px] items-center gap-1.5 rounded-xl bg-brand-50 px-3.5 text-xs font-bold text-brand-700 transition hover:bg-brand-100 active:scale-95 disabled:opacity-60 dark:bg-brand-900/40 dark:text-brand-300"
+            className="inline-flex min-h-[36px] items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 text-xs font-medium text-slate-700 transition hover:bg-slate-50 active:scale-95 disabled:opacity-60 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
           >
             <RefreshCw className={`h-3.5 w-3.5 ${isSyncing ? 'animate-spin' : ''}`} />
             {isSyncing ? 'আপডেট হচ্ছে...' : 'রিফ্রেশ'}
@@ -493,26 +427,25 @@ export function DashboardView({
           onEdit={onEdit}
           onDelete={onDelete}
           onReceipt={onReceipt}
-          emptyText="আজ এখনো কোনো হিসাব যোগ করা হয়নি — উপরের রঙিন বাটন থেকে শুরু করুন!"
+          emptyText="এই সময়ে এখনো কোনো হিসাব যোগ করা হয়নি"
         />
       </div>
 
-      {/* Toggleable Advanced Details: Cash Drawer, Payment Breakdown, Charts */}
+      {/* Toggleable Cash Drawer, Payment Breakdown, Charts */}
       <div className="animate-fade-up stagger-5 space-y-3">
         <button
           type="button"
           onClick={() => setShowInsights((s) => !s)}
-          className="flex min-h-[44px] w-full items-center justify-between rounded-2xl border border-brand-100 bg-white px-4 text-sm font-bold text-brand-800 shadow-xs transition hover:bg-brand-50/50 dark:border-slate-800 dark:bg-slate-900 dark:text-brand-300"
+          className="flex min-h-[42px] w-full items-center justify-between rounded-xl border border-slate-200/80 bg-white px-4 text-xs font-semibold text-slate-700 shadow-xs transition hover:bg-slate-50 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200"
         >
-          <span>ক্যাশ ড্রয়ার, পেমেন্ট মাধ্যম ও গ্রাফ দেখুন</span>
-          {showInsights ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
+          <span>ক্যাশ ড্রয়ার, পেমেন্ট মাধ্যম ও গ্রাফ</span>
+          {showInsights ? <ChevronUp className="h-4 w-4 text-slate-400" /> : <ChevronDown className="h-4 w-4 text-slate-400" />}
         </button>
 
         {showInsights && (
           <div className="animate-fade-up space-y-3">
             <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
-              {/* Cash Drawer Card */}
-              <div className="flex flex-col justify-between rounded-3xl border border-slate-200/80 bg-white p-4 shadow-xs sm:p-5 dark:border-slate-800 dark:bg-slate-900">
+              <div className="flex flex-col justify-between rounded-2xl border border-slate-200/80 bg-white p-4 shadow-xs sm:p-5 dark:border-slate-800 dark:bg-slate-900">
                 <div className="flex items-start justify-between gap-2">
                   <div>
                     <p className="text-sm font-bold text-slate-900 dark:text-white">
@@ -529,7 +462,7 @@ export function DashboardView({
                         setOpeningDraft(String(openingCash || ''));
                         setEditingOpening(true);
                       }}
-                      className="rounded-lg bg-brand-50 px-2.5 py-1 text-[11px] font-bold text-brand-700 hover:bg-brand-100 dark:bg-brand-900/40 dark:text-brand-300"
+                      className="text-[11px] font-semibold text-brand-600 hover:underline dark:text-slate-300"
                     >
                       ওপেনিং বদলান
                     </button>
@@ -552,29 +485,28 @@ export function DashboardView({
                       value={openingDraft}
                       onChange={(e) => setOpeningDraft(enDigits(e.target.value))}
                       placeholder="ওপেনিং ক্যাশ"
-                      className="min-h-[42px] w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm tabular-nums outline-none focus:border-brand-500 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                      className="min-h-[40px] w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm tabular-nums outline-none focus:border-brand-600 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
                     />
                     <button
                       type="submit"
-                      className="min-h-[42px] shrink-0 rounded-xl bg-brand-600 px-4 text-xs font-bold text-white"
+                      className="min-h-[40px] shrink-0 rounded-xl bg-brand-600 px-4 text-xs font-semibold text-white"
                     >
                       সেভ
                     </button>
                   </form>
                 ) : (
                   <div className="mt-3">
-                    <p className="text-3xl font-bold tabular-nums text-brand-700 dark:text-brand-300">
+                    <p className="text-2xl font-bold tabular-nums text-slate-900 dark:text-white">
                       {formatMoney(expectedCashDrawer, mode)}
                     </p>
-                    <p className="mt-1 text-xs tabular-nums text-slate-500 dark:text-slate-400">
+                    <p className="mt-1 text-[11px] tabular-nums text-slate-500 dark:text-slate-400">
                       ওপেনিং {formatMoney(openingCash, mode)} · ক্যাশ +{formatMoney(cashSalesIn, mode)} · −{formatMoney(cashOut, mode)}
                     </p>
                   </div>
                 )}
               </div>
 
-              {/* Payment Breakdown */}
-              <div className="rounded-3xl border border-slate-200/80 bg-white p-4 shadow-xs sm:p-5 dark:border-slate-800 dark:bg-slate-900">
+              <div className="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-xs sm:p-5 dark:border-slate-800 dark:bg-slate-900">
                 <p className="text-sm font-bold text-slate-900 dark:text-white">
                   পেমেন্ট মাধ্যম অনুযায়ী বিক্রয়
                 </p>
@@ -585,9 +517,9 @@ export function DashboardView({
                     {paymentBreakdown.map((p) => (
                       <div
                         key={p.key}
-                        className="rounded-2xl bg-slate-50 px-3 py-2.5 dark:bg-slate-800/60"
+                        className="rounded-xl bg-slate-50 px-3 py-2.5 dark:bg-slate-800/60"
                       >
-                        <div className="flex items-center gap-1.5 text-[11px] font-medium text-slate-500 dark:text-slate-400">
+                        <div className="flex items-center gap-1.5 text-[11px] text-slate-500 dark:text-slate-400">
                           <span className="h-2 w-2 rounded-full" style={{ background: p.colorHex }} />
                           <span>{PAYMENT_LABEL_MAP[p.key]}</span>
                         </div>
@@ -601,15 +533,14 @@ export function DashboardView({
               </div>
             </div>
 
-            {/* Charts */}
             <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
-              <div className="rounded-3xl border border-slate-200/80 bg-white p-4 shadow-xs sm:p-5 dark:border-slate-800 dark:bg-slate-900">
+              <div className="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-xs sm:p-5 dark:border-slate-800 dark:bg-slate-900">
                 <h3 className="mb-3 text-sm font-bold text-slate-900 dark:text-white">
                   বিক্রয় বনাম মোট ব্যয়
                 </h3>
                 <IncomeExpenseBarChart records={filteredRecords} digitMode={mode} />
               </div>
-              <div className="rounded-3xl border border-slate-200/80 bg-white p-4 shadow-xs sm:p-5 dark:border-slate-800 dark:bg-slate-900">
+              <div className="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-xs sm:p-5 dark:border-slate-800 dark:bg-slate-900">
                 <h3 className="mb-3 text-sm font-bold text-slate-900 dark:text-white">
                   খরচের ধরন অনুযায়ী ব্রেকডাউন
                 </h3>

@@ -633,9 +633,9 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen bg-[#f1f6fd] text-slate-900 lg:grid lg:grid-cols-[252px_minmax(0,1fr)] dark:bg-slate-950 dark:text-slate-100">
-      {/* Desktop Sidebar — Meghna Royal Blue -> Deep Navy Gradient */}
-      <aside className="no-print sticky top-0 hidden h-screen flex-col bg-gradient-to-b from-[#002868] via-[#003d91] to-[#0052b8] px-3.5 py-5 text-white shadow-xl lg:flex">
+    <div className="min-h-screen bg-[#f8fafc] text-slate-900 lg:grid lg:grid-cols-[248px_minmax(0,1fr)] dark:bg-slate-950 dark:text-slate-100">
+      {/* Desktop Sidebar — Calm Deep Slate-Navy */}
+      <aside className="no-print sticky top-0 hidden h-screen flex-col bg-[#11223a] px-3.5 py-5 text-white lg:flex">
         <div className="flex items-center gap-3 px-2 pb-6">
           <div className="h-11 w-11 shrink-0 overflow-hidden rounded-full bg-white p-0.5 shadow-lg">
             <img
@@ -664,8 +664,8 @@ export default function App() {
                 }}
                 className={`flex min-h-[42px] w-full items-center justify-between gap-2.5 rounded-xl px-3 text-left text-sm transition active:scale-[0.98] ${
                   active
-                    ? 'bg-gradient-to-r from-sky-400/30 to-emerald-400/30 font-bold text-white shadow-sm ring-1 ring-white/25'
-                    : 'text-blue-100/85 hover:bg-white/10 hover:text-white'
+                    ? 'bg-white/12 font-semibold text-white'
+                    : 'text-slate-300 hover:bg-white/8 hover:text-white'
                 }`}
               >
                 <span className="flex items-center gap-2.5 truncate">
@@ -995,14 +995,14 @@ export default function App() {
       {toast && (
         <div
           role="status"
-          className={`animate-toast-in no-print fixed left-1/2 top-16 z-[60] max-w-[92vw] -translate-x-1/2 rounded-2xl px-4 py-2.5 text-xs font-bold text-white shadow-xl ${
+          className={`animate-toast-in no-print fixed left-1/2 top-16 z-[60] max-w-[92vw] -translate-x-1/2 rounded-xl px-4 py-2.5 text-xs font-semibold text-white shadow-lg ${
             toast.tone === 'success'
-              ? 'bg-emerald-600'
+              ? 'bg-[#0f766e]'
               : toast.tone === 'error'
-                ? 'bg-rose-600'
+                ? 'bg-[#be123c]'
                 : toast.tone === 'warning'
-                  ? 'bg-amber-600'
-                  : 'bg-brand-700'
+                  ? 'bg-[#b45309]'
+                  : 'bg-[#132946]'
           }`}
         >
           {toast.text}
